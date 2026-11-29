@@ -1,7 +1,12 @@
 """Render a realistic filled pillow-pouch mockup from flat printer artwork.
 
-usage: python Reference/render-atta-pouch.py <artwork> <outdir> [fill]
+usage: python Reference/render-atta-pouch.py <artwork> <outdir> [fill] [back-panels]
   fill: 1.0 = 1 kg pouch (default); use ~1.3 for the fuller 5 kg pouch
+  back-panels: optional ready-made flat back (both panels side by side) instead of the artwork's side panels
+
+  1 kg: python Reference/render-atta-pouch.py Reference/atta-1kg-artwork-web.webp out1
+  5 kg: python Reference/render-atta-pouch.py Reference/atta-5kg-artwork.webp out5 1.3 Reference/atta-5kg-back-web.webp
+  (run Reference/prepare-atta-art.py first)
 Writes atta-front.png and atta-back.png (RGBA, 628x900) into outdir.
 """
 import sys, os
@@ -24,6 +29,8 @@ right = art.crop((X_F2 + STRIP, Y_TOP, X_R - 4, Y_BOT))
 left = art.crop((X_L + 4, Y_TOP, X_F1 - STRIP, Y_BOT))
 back_art = Image.new("RGB", (right.width + left.width, Y_BOT - Y_TOP))
 back_art.paste(right, (0, 0)); back_art.paste(left, (right.width, 0))
+if len(sys.argv) > 4:
+    back_art = Image.open(sys.argv[4]).convert("RGB")
 SEAL_RGB = np.median(np.asarray(art.crop((560, 230, 640, 260))).reshape(-1, 3), 0) / 255.0
 
 S = 2                                # supersample

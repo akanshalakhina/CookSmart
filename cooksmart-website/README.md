@@ -39,11 +39,16 @@ Also update `robots.txt` with the real sitemap URL.
   back), so they carry the real FSSAI number, barcode, QR code and nutrition table. Every product now has its printer artwork, so all
   fronts and backs are real. The **Atta 1 kg front and back are pouch mockups** rendered from the printer's 1 kg flat artwork
   (`../Reference/atta-1kg-artwork.webp`: centre panel = front; right + left panels = back, joined at a centre fin seal), in the artwork's own colours.
-  They are drawn as a filled pillow pouch (puffed body, curved sides, gloss, wrinkles at crimped seals) by `../Reference/render-atta-pouch.py`
-  (`python Reference/render-atta-pouch.py Reference/atta-1kg-artwork.webp out/`, then save as the four `.webp` files: 900 px and 420 px tall).
-  The **Atta 5 kg front and back are the same kind of pouch mockup**, drawn a little fuller (`... out5/ 1.3`). There is no 5 kg print file yet, so
-  `../Reference/atta-5kg-artwork.webp` is the 1 kg artwork with the net-weight "1" changed to "5" (`Reference/make-atta-5kg-artwork.py`).
-  When the printer sends real 5 kg artwork, render from that instead. Spelling slips in the print files ("Protin", "Corporate O ice")
+  They are drawn as a filled pillow pouch (puffed body, curved sides, gloss, wrinkles at crimped seals) by `../Reference/render-atta-pouch.py`.
+  The **Atta 5 kg front and back are the same kind of pouch mockup**, drawn a little fuller. There is no 5 kg print file yet, so the 5 kg front
+  is the 1 kg artwork with the net-weight "1" changed to "5", and the 5 kg back keeps its own real details (distribution partner, addresses)
+  from `../Reference/atta-5kg-back-source.webp`. The print files leave **white boxes for the barcode sticker and the MRP / lot / date print**
+  (added at packing time); on the website these are filled with the pack colour so they don't look like holes. To redo the images, run
+  `python Reference/prepare-atta-art.py`, then
+  `python Reference/render-atta-pouch.py Reference/atta-1kg-artwork-web.webp out1` and
+  `python Reference/render-atta-pouch.py Reference/atta-5kg-artwork.webp out5 1.3 Reference/atta-5kg-back-web.webp`,
+  and save each as the four `.webp` files (900 px and 420 px tall). When the printer sends real 5 kg artwork, render from that instead.
+  Spelling slips in the print files ("Protin", "Corporate O ice")
   are corrected on the website images only.
   `price_pack` (₹5) switches on the highlighted **"Also available in ₹5 packet"** line (just below the pack size, and as a chip on the product cards); leave it `null` for products without that pack.
 - **Product categories** (Ground Spices, Whole Spices, Atta) → `product_categories()` in `includes/functions.php`. The Products page, footer and enquiry form group products by these.
