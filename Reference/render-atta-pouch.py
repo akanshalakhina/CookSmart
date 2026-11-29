@@ -1,6 +1,7 @@
 """Render a realistic filled pillow-pouch mockup from flat printer artwork.
 
-usage: python Reference/render-atta-pouch.py Reference/atta-1kg-artwork.webp <outdir>
+usage: python Reference/render-atta-pouch.py <artwork> <outdir> [fill]
+  fill: 1.0 = 1 kg pouch (default); use ~1.3 for the fuller 5 kg pouch
 Writes atta-front.png and atta-back.png (RGBA, 628x900) into outdir.
 """
 import sys, os
@@ -8,6 +9,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ART, OUT = sys.argv[1], sys.argv[2]
+FILL = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
 art = Image.open(ART).convert("RGB")
 
 # Guide lines detected in the 1600x1152 print file (3.31 px/mm)
@@ -52,13 +54,13 @@ def render(panel, fin_seal=False):
     # puff amount: 0 at seals, 1 in the middle (flat-topped)
     puff = np.clip(np.sin(np.pi * v), 0, 1) ** 0.55
     # silhouette: sides pinch in where the bag is fullest
-    half = BAG_W / 2.0 * (1 - 0.045 * puff)
+    half = BAG_W / 2.0 * (1 - 0.045 * FILL * puff)
     in_seal = (yy < BODY_T) | (yy > BODY_B)
     half = np.where(in_seal, BAG_W / 2.0, half)
     u = (xx - cx) / half                         # -1..1 across the bag
 
     # horizontal wrap: art compresses toward the sides as it curves away
-    theta = 1.05 * puff + 1e-4
+    theta = min(1.05 * FILL, 1.45) * puff + 1e-4
     uc = np.clip(u, -1, 1)
     s = np.arcsin(np.clip(uc * np.sin(theta), -1, 1)) / theta
     # vertical: art compresses toward the seals

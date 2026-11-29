@@ -41,9 +41,9 @@ Also update `robots.txt` with the real sitemap URL.
   (`../Reference/atta-1kg-artwork.webp`: centre panel = front; right + left panels = back, joined at a centre fin seal), in the artwork's own colours.
   They are drawn as a filled pillow pouch (puffed body, curved sides, gloss, wrinkles at crimped seals) by `../Reference/render-atta-pouch.py`
   (`python Reference/render-atta-pouch.py Reference/atta-1kg-artwork.webp out/`, then save as the four `.webp` files: 900 px and 420 px tall).
-  The **Atta 5 kg back** is colour-matched to photographs of the real pack (the printer's RGB file is brighter than the printed pack: navy blue,
-  deeper orange and red), and the **5 kg front is a real photo of the 1 kg pack with the label edited from "1kg" to "5kg"** because no 5 kg pack
-  was photographed — replace it with a real 5 kg photo or a mockup from 5 kg artwork when you have one. Spelling slips in the print files ("Protin", "Corporate O ice")
+  The **Atta 5 kg front and back are the same kind of pouch mockup**, drawn a little fuller (`... out5/ 1.3`). There is no 5 kg print file yet, so
+  `../Reference/atta-5kg-artwork.webp` is the 1 kg artwork with the net-weight "1" changed to "5" (`Reference/make-atta-5kg-artwork.py`).
+  When the printer sends real 5 kg artwork, render from that instead. Spelling slips in the print files ("Protin", "Corporate O ice")
   are corrected on the website images only.
   `price_pack` (₹5) switches on the highlighted **"Also available in ₹5 packet"** line (just below the pack size, and as a chip on the product cards); leave it `null` for products without that pack.
 - **Product categories** (Ground Spices, Whole Spices, Atta) → `product_categories()` in `includes/functions.php`. The Products page, footer and enquiry form group products by these.
