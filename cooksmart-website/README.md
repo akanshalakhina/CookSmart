@@ -39,6 +39,8 @@ Also update `robots.txt` with the real sitemap URL.
   back), so they carry the real FSSAI number, barcode, QR code and nutrition table. Every product now has its printer artwork, so all
   fronts and backs are real. The **Atta 1 kg front and back are pouch mockups** rendered from the printer's 1 kg flat artwork
   (`../Reference/atta-1kg-artwork.webp`: centre panel = front; right + left panels = back, joined at a centre fin seal), in the artwork's own colours.
+  They are drawn as a filled pillow pouch (puffed body, curved sides, gloss, wrinkles at crimped seals) by `../Reference/render-atta-pouch.py`
+  (`python Reference/render-atta-pouch.py Reference/atta-1kg-artwork.webp out/`, then save as the four `.webp` files: 900 px and 420 px tall).
   The **Atta 5 kg back** is colour-matched to photographs of the real pack (the printer's RGB file is brighter than the printed pack: navy blue,
   deeper orange and red), and the **5 kg front is a real photo of the 1 kg pack with the label edited from "1kg" to "5kg"** because no 5 kg pack
   was photographed — replace it with a real 5 kg photo or a mockup from 5 kg artwork when you have one. Spelling slips in the print files ("Protin", "Corporate O ice")
