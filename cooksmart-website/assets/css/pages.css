@@ -60,6 +60,9 @@ html.js:not(.hero-ready) .hero [data-hero-pack] { opacity: 0; }
 .hero-stage__pack--2 { left: 18%; width: 25%; bottom: 3%; rotate: -5deg; z-index: 3; animation-delay: -3.4s; }
 .hero-stage__pack--3 { right: 18%; width: 25%; bottom: 3%; rotate: 5deg; z-index: 3; animation-delay: -4.1s; }
 .hero-stage__pack--4 { right: 1%; width: 21%; bottom: 9%; rotate: 14deg; z-index: 2; animation-delay: -5s; }
+/* Whole-spice packs are wider (331x420 vs 281x420): widen them so they stand as tall as the powder packs */
+.hero-stage__pack--3.pack--whole { width: 29.4%; }
+.hero-stage__pack--4.pack--whole { width: 24.7%; }
 
 /* Slide 2 — Sugrihini + rotating plate */
 .hero-slide--spices { color: #fff; }
@@ -209,6 +212,7 @@ html.js:not(.hero-ready) .hero [data-hero-pack] { opacity: 0; }
 .about-visual__pack--back { left: 29%; width: 42%; bottom: 13%; }
 .about-visual__pack--left { left: 5%; width: 31%; bottom: 5%; rotate: -11deg; z-index: 2; }
 .about-visual__pack--right { right: 5%; width: 31%; bottom: 5%; rotate: 11deg; z-index: 2; }
+.about-visual__pack--right.pack--whole { width: 36.5%; }
 .since-badge {
   position: absolute; right: -10px; bottom: 0; width: 150px; aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center; background: #fff; box-shadow: var(--shadow-lg);
