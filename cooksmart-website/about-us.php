@@ -25,7 +25,7 @@ require __DIR__ . '/includes/header.php';
     'title'   => 'About Us',
     'lead'    => 'Since 2015 — with one and only objective: quality is not expensive, it’s priceless.',
     'crumbs'  => $page['breadcrumbs'],
-    'images'  => [product_img(get_product('mirchi-powder'), 'primary', 'sm'), product_img(get_product('chakki-fresh-atta'), 'primary', 'sm'), product_img(get_product('haldi-powder'), 'primary', 'sm')],
+    'images'  => [product_img(get_product('mirchi-powder'), 'primary', 'sm'), product_img(get_product('chakki-fresh-atta'), 'primary', 'sm'), product_img(get_product('whole-cumin'), 'primary', 'sm')],
 ]); ?>
 
 <!-- Story + journey -->

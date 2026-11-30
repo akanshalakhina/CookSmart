@@ -21,9 +21,10 @@ $c        = company();
 $spices   = products_in('ground-spices');
 $atta     = get_product('chakki-fresh-atta');
 $mirchi   = get_product('mirchi-powder');
-$haldi    = get_product('haldi-powder');
 $jeera    = get_product('jeera-powder');
-$dhania   = get_product('dhania-powder');
+// Whole spices for the right-hand side of the pack line-ups (powders left, whole right)
+$cumin    = get_product('whole-cumin');
+$fennel   = get_product('whole-fennel-seed');
 // Drop a real photograph at assets/images/hero/family-kitchen.webp to turn slide 1 into a photo banner.
 $familyPhoto = asset_exists('images/hero/family-kitchen.webp');
 if ($familyPhoto) {
@@ -72,8 +73,8 @@ require __DIR__ . '/includes/header.php';
                     <img src="<?= e(product_img($atta)) ?>" alt="" class="hero-stage__pack hero-stage__pack--atta" width="300" height="450" data-hero-pack>
                     <img src="<?= e(product_img($jeera, 'primary', 'sm')) ?>" alt="" class="hero-stage__pack hero-stage__pack--1" width="160" height="240" data-hero-pack>
                     <img src="<?= e(product_img($mirchi, 'primary', 'sm')) ?>" alt="" class="hero-stage__pack hero-stage__pack--2" width="180" height="270" data-hero-pack>
-                    <img src="<?= e(product_img($haldi, 'primary', 'sm')) ?>" alt="" class="hero-stage__pack hero-stage__pack--3" width="180" height="270" data-hero-pack>
-                    <img src="<?= e(product_img($dhania, 'primary', 'sm')) ?>" alt="" class="hero-stage__pack hero-stage__pack--4" width="160" height="240" data-hero-pack>
+                    <img src="<?= e(product_img($cumin, 'primary', 'sm')) ?>" alt="" class="hero-stage__pack hero-stage__pack--3" width="180" height="270" data-hero-pack>
+                    <img src="<?= e(product_img($fennel, 'primary', 'sm')) ?>" alt="" class="hero-stage__pack hero-stage__pack--4" width="160" height="240" data-hero-pack>
                 </div>
             </div>
         </article>
@@ -185,7 +186,7 @@ require __DIR__ . '/includes/header.php';
                 <span class="about-visual__badge"><img src="<?= e(asset('images/logo/cooksmart-logo-sm.webp')) ?>" alt="CookSmart®" width="200" height="72" loading="lazy"></span>
                 <img src="<?= e(product_img($atta, 'primary', 'sm')) ?>" alt="CookSmart Chakki Fresh Atta pack" class="about-visual__pack about-visual__pack--back" width="220" height="330" loading="lazy" data-parallax data-speed="-0.08">
                 <img src="<?= e(product_img($mirchi, 'primary', 'sm')) ?>" alt="Sugrihini Mirchi Powder pack" class="about-visual__pack about-visual__pack--left" width="170" height="255" loading="lazy" data-parallax data-speed="0.1">
-                <img src="<?= e(product_img($haldi, 'primary', 'sm')) ?>" alt="Sugrihini Haldi Powder pack" class="about-visual__pack about-visual__pack--right" width="170" height="255" loading="lazy" data-parallax data-speed="0.16">
+                <img src="<?= e(product_img($cumin, 'primary', 'sm')) ?>" alt="Sugrihini Whole Cumin pack" class="about-visual__pack about-visual__pack--right" width="170" height="255" loading="lazy" data-parallax data-speed="0.16">
             </div>
             <div class="since-badge" aria-label="Since <?= FOUNDED_YEAR ?>">
                 <svg viewBox="0 0 160 160" aria-hidden="true">
